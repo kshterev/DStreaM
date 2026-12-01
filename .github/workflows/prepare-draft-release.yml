@@ -1,0 +1,83 @@
+name: Prepare v1.0.1 draft release
+
+on:
+  workflow_run:
+    workflows: ["Build and verify base cases"]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-dstream-v1-0-1
+  cancel-in-progress: false
+
+jobs:
+  draft:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main' && github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+      VERIFIED_RUN: ${{ github.event.workflow_run.html_url }}
+    steps:
+      - name: Confirm verified commit and release eligibility
+        id: eligible
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "prepare=false" >> "$GITHUB_OUTPUT"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          if [ "$current" != "$VERIFIED_SHA" ]; then
+            echo "Skipping stale verification."
+            exit 0
+          fi
+          existing="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name == "v1.0.1") | .tag_name')"
+          if [ -n "$existing" ]; then
+            echo "Release already exists; no changes made."
+            exit 0
+          fi
+          tags="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1.0.1" --jq '.[] | select(.ref == "refs/tags/v1.0.1") | .ref')"
+          if [ -n "$tags" ]; then
+            echo "Existing tag requires manual review."
+            exit 1
+          fi
+          echo "prepare=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.eligible.outputs.prepare == 'true'
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          persist-credentials: false
+      - name: Retrieve original public deposit and build data archives
+        if: steps.eligible.outputs.prepare == 'true'
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/DStreaM_paper_suplementary_materials.zip"
+          curl --fail --location --retry 4 --retry-delay 3 --max-time 600 --output "$archive" 'https://zenodo.org/records/18331392/files/DStreaM_paper_suplementary_materials.zip?download=1'
+          python3 tools/build_release_assets.py "$archive"
+          cd release-assets
+          for name in 01_Step_Profile.zip 02_Double_Step_Profile.zip 03_Sinusoidal_Profile.zip 04_Smith_Hutton.zip; do
+            unzip -tq "$name"
+          done
+          sha256sum 01_Step_Profile.zip 02_Double_Step_Profile.zip 03_Sinusoidal_Profile.zip 04_Smith_Hutton.zip > SHA256SUMS
+      - name: Create private draft with verified assets
+        if: steps.eligible.outputs.prepare == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)"
+          test "$current" = "$VERIFIED_SHA"
+          cp Documentation/RELEASE_NOTES_v1.0.1.md "$RUNNER_TEMP/release-notes.md"
+          printf '\nVerified commit: %s\n\nCI run: %s\n' "$VERIFIED_SHA" "$VERIFIED_RUN" >> "$RUNNER_TEMP/release-notes.md"
+          gh release create v1.0.1 \
+            release-assets/01_Step_Profile.zip release-assets/02_Double_Step_Profile.zip \
+            release-assets/03_Sinusoidal_Profile.zip release-assets/04_Smith_Hutton.zip \
+            release-assets/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --target "$VERIFIED_SHA" --draft \
+            --title "DStreaM v1.0.1" --notes-file "$RUNNER_TEMP/release-notes.md"
+          gh release view v1.0.1 --repo "$GITHUB_REPOSITORY" --json isDraft,tagName,targetCommitish,assets,url

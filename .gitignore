@@ -1,0 +1,10 @@
+# Local builds and generated run directories
+**/UT_release
+**/TVD_release
+**/UT_debug
+**/TVD_debug
+*.o
+/build/
+/runs/
+/release-assets/
+__pycache__/

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use DStreaM, please cite the original paper."
+title: "DStreaM: Discrete Streamline Method"
+type: software
+authors:
+  - family-names: Shterev
+    given-names: Kiril
+repository-code: "https://github.com/kshterev/DStreaM"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Shterev
+      given-names: Kiril
+  title: "DStreaM: A Convective Term Approximation Approach That Corresponds to Pure Convection"
+  journal: Mathematics
+  year: 2026
+  volume: 14
+  issue: 3
+  article-number: 389
+  doi: 10.3390/math14030389

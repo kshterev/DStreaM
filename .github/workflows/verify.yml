@@ -1,0 +1,38 @@
+name: Build and verify base cases
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        solver: [DStreaM_Cartesian, DStreaM_Unstructured, FVM]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ make python3 libgmsh-dev
+          g++ --version
+          dpkg-query -W libgmsh-dev
+      - name: Compile
+        run: make -C Codes/${{ matrix.solver }} -j2
+      - name: Run base cases
+        run: python3 tools/verify_base_cases.py --solver ${{ matrix.solver }}
+      - name: Preserve numerical test outputs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-${{ matrix.solver }}
+          path: runs/verification/
+          if-no-files-found: warn
+          retention-days: 7

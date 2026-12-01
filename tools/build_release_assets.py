@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Generate separate data archives from the verified original publication ZIP."""
-import argparse, csv, hashlib, zipfile
+import argparse, csv, gzip, hashlib, zipfile
 from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(description=__doc__)
@@ -14,7 +14,9 @@ with a.original_zip.open("rb") as f:
 if md5.hexdigest() != "4da4b269ed3471aa3b08880fbcfb3dab":
     raise SystemExit("Original archive MD5 mismatch")
 a.output.mkdir(parents=True, exist_ok=True)
-with (root / "Documentation/original_manifest.csv").open(newline="", encoding="utf-8") as f:
+manifest = root / "Documentation/original_manifest.csv"
+packed = manifest.with_suffix(".csv.gz")
+with (gzip.open(packed, "rt", newline="", encoding="utf-8") if packed.is_file() else manifest.open(newline="", encoding="utf-8")) as f:
     rows = [r for r in csv.DictReader(f) if r["action"] == "release-asset"]
 with zipfile.ZipFile(a.original_zip) as source:
     for asset in sorted({r["release_asset"] for r in rows}):

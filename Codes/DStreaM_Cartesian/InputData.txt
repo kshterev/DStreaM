@@ -1,0 +1,28 @@
+0	//problem_number, problem_number == 0 - velocity direction is diagonal (Advection of a step profile), problem_number == 1 - velocity direction is horizontal, problem_number == 2 - Smith-Hutton problem calculated in half computational domain, problem_number == 3 - Smith-Hutton problem, problem_half_x == 4 set fi==1 on half x and fi==0 on the other half, problem_half_x == 5 - velocity direction is diagonal advection of a double-step profile, problem_half_x == 6 - velocity direction is diagonal advection of a sinusoidal profile
+25	//N_problems
+//range_conv_terms_approx   Nx   Ny  u     v    rho    Gamma      Ni     epsilon_fi  alpha_fi   x_b  x_e  y_b  y_e  alpha_Smith_Hutton
+           1                 9    9 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           1                19   19 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           1                39   39 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           1                79   79 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           1               159  159 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           2                 9    9 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           2                19   19 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           2                39   39 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           2                79   79 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           2               159  159 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           3                 9    9 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           3                19   19 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           3                39   39 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           3                79   79 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           3               159  159 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           4                 9    9 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           4                19   19 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           4                39   39 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           4                79   79 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           4               159  159 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           5                 9    9 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           5                19   19 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           5                39   39 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           5                79   79 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000
+           5               159  159 0.8   1.0   1.0     0.0       50       1e-8        1.0      0.0  1.0   0    1         1000

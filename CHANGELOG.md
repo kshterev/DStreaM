@@ -1,6 +1,10 @@
 # Changelog
 
-## Proposed v1.0.1 (unreleased)
+## Unreleased
+
+- Update public release links and add contribution guidelines and a research roadmap. No numerical code changes.
+
+## v1.0.1 — 2026-12-03
 
 Author-approved changes, 2026-12-01:
 

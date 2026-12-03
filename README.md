@@ -6,6 +6,8 @@ Research software for numerical approximation of convection-dominated transport.
 
 **Associated publication:** Kiril Shterev, [DStreaM: A Convective Term Approximation Approach That Corresponds to Pure Convection](https://doi.org/10.3390/math14030389), *Mathematics* 2026, 14(3), 389.
 
+**Current stable release:** [v1.0.1 (3 December 2026)](https://github.com/kshterev/DStreaM/releases/tag/v1.0.1) · [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
+
 ## Implementations
 
 | Solver | Description |
@@ -21,7 +23,7 @@ Install a C++ compiler, GNU Make, Python 3 and the Gmsh C++ development library.
 ```bash
 sudo apt-get update
 sudo apt-get install g++ make python3 libgmsh-dev
-git clone https://github.com/kshterev/DStreaM.git
+git clone --branch v1.0.1 https://github.com/kshterev/DStreaM.git
 cd DStreaM
 make -C Codes/DStreaM_Cartesian
 make -C Codes/DStreaM_Unstructured
@@ -71,15 +73,32 @@ The following figure shows the independently verified L1 errors for the unstruct
 
 [Mathematica notebook and PDF](Derivations) for the convection approximation in barycentric coordinates.
 
-## Original publication data and release preparation
+## Reference data and releases
 
-The original supplementary archive is preserved at [Zenodo](https://zenodo.org/records/18331392) and [Figshare](https://doi.org/10.6084/m9.figshare.31119316). Proposed v1.0.1 contains the author-approved corrections; it does not overwrite the original data. The four reference-data ZIP files are prepared for publication as release assets. Until the release is available, retrieve the original archive from Zenodo and generate the separate archives with:
+The [v1.0.1 release](https://github.com/kshterev/DStreaM/releases/tag/v1.0.1) includes the four original reference-data collections. The source code and base-case inputs are available through Git; the larger historical results are separate downloads.
+
+| Benchmark | Reference data |
+|---|---|
+| Step profile | [01_Step_Profile.zip](https://github.com/kshterev/DStreaM/releases/download/v1.0.1/01_Step_Profile.zip) |
+| Double-step profile | [02_Double_Step_Profile.zip](https://github.com/kshterev/DStreaM/releases/download/v1.0.1/02_Double_Step_Profile.zip) |
+| Sinusoidal profile | [03_Sinusoidal_Profile.zip](https://github.com/kshterev/DStreaM/releases/download/v1.0.1/03_Sinusoidal_Profile.zip) |
+| Smith–Hutton | [04_Smith_Hutton.zip](https://github.com/kshterev/DStreaM/releases/download/v1.0.1/04_Smith_Hutton.zip) |
+
+Download [SHA256SUMS](https://github.com/kshterev/DStreaM/releases/download/v1.0.1/SHA256SUMS) into the directory containing all four ZIP files and verify them with `sha256sum -c SHA256SUMS`. Inspect the archive paths before extracting; use a separate working copy if you want to preserve the checked-out files unchanged.
+
+The original supplementary archive is preserved at [Zenodo](https://zenodo.org/records/18331392) and [Figshare](https://doi.org/10.6084/m9.figshare.31119316). Version v1.0.1 includes author-approved software and analytical-reference corrections; the original deposited results remain unchanged, including historical Smith–Hutton reference/error columns. Corrected norms are available in [Verification](Verification).
+
+Alternatively, retrieve the original archive from Zenodo and regenerate the four collections with:
 
 ```bash
 python3 tools/build_release_assets.py DStreaM_paper_suplementary_materials.zip
 ```
 
 The script verifies the original MD5 and individual SHA-256 values against the [compressed provenance manifest](Documentation/original_manifest.csv.gz). Extract the resulting data ZIPs from the repository root as needed; the data retain their historical benchmark directory structure.
+
+## Development and collaboration
+
+DStreaM is a research software project. Reproduction reports, benchmark comparisons and carefully documented improvements are welcome. See the [roadmap](ROADMAP.md) for prospective research directions and [contribution guidelines](CONTRIBUTING.md) for reporting issues and proposing changes. Future extensions are research objectives, not capabilities of v1.0.1.
 
 ## License and citation
 
